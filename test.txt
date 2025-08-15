@@ -1,0 +1,259 @@
+
+PS H:\writer-ai\backend> python app.py
+DEBUG:__main__:Current working directory: H:\writer-ai\backend
+DEBUG:__main__:Environment variables: app.py, development
+DEBUG:__main__:Hostname: LAPTOP-J7523C33, Local IP: 10.110.36.107
+INFO:__main__:Starting server on port 5000
+ * Serving Flask app 'app'
+ * Debug mode: on
+INFO:werkzeug:WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.110.36.107:5000
+INFO:werkzeug:Press CTRL+C to quit
+INFO:werkzeug:127.0.0.1 - - [18/Jul/2025 08:34:13] "GET / HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [18/Jul/2025 08:34:14] "GET / HTTP/1.1" 200 -
+INFO:werkzeug:10.110.36.107 - - [18/Jul/2025 08:34:16] "GET / HTTP/1.1" 200 -
+PS H:\writer-ai\backend> python -c "import requests; import sys; try: response = requests.get('http://127.0.0.1:5000/', timeout=5); print(f'Status Code: {response.status_code}'); print(f'Response: {response.text}'); except Exception as e: print(f'Error: {e}'); print(f'Error type: {type(e).__name__}'); import traceback; traceback.print_exc()"
+  File "<string>", line 1
+    import requests; import sys; try: response = requests.get('http://127.0.0.1:5000/', timeout=5); print(f'Status Code: {response.status_code}'); print(f'Response: {response.text}'); except Exception as e: print(f'Error: {e}'); print(f'Error type: {type(e).__name__}'); import traceback; traceback.print_exc()
+                                 ^^^
+SyntaxError: invalid syntax
+PS H:\writer-ai\backend> curl -X POST http://localhost:5000/api/generate -H "Content-Type: application/json" -d "{\"prompt\":\"test\"}"
+Invoke-WebRequest : Cannot bind parameter 'Headers'. Cannot convert the "Content-Type: application/json" value of type
+"System.String" to type "System.Collections.IDictionary".
+At line:1 char:52
++ ... calhost:5000/api/generate -H "Content-Type: application/json" -d "{\" ...
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Invoke-WebRequest], ParameterBindingException
+    + FullyQualifiedErrorId : CannotConvertArgumentNoMessage,Microsoft.PowerShell.Commands.InvokeWebRequestCommand
+
+PS H:\writer-ai\backend> python test_api.py
+Sending request to: http://127.0.0.1:5000/api/generate
+Request data: {
+  "prompt": "A short story about a dragon",
+  "genre": "fantasy",
+  "format": "short_story"
+}
+
+Request failed: HTTPConnectionPool(host='127.0.0.1', port=5000): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x00000260D5F8B0E0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+Error type: ConnectionError
+Traceback (most recent call last):
+  File "D:\Python\Lib\site-packages\urllib3\connection.py", line 198, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "D:\Python\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\Python\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Python\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "D:\Python\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+    ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<6 lines>...
+        enforce_content_length=enforce_content_length,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\Python\Lib\site-packages\urllib3\connection.py", line 494, in request
+    self.endheaders()
+    ~~~~~~~~~~~~~~~^^
+  File "D:\Python\Lib\http\client.py", line 1333, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\http\client.py", line 1093, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "D:\Python\Lib\http\client.py", line 1037, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "D:\Python\Lib\site-packages\urllib3\connection.py", line 325, in connect
+    self.sock = self._new_conn()
+                ~~~~~~~~~~~~~~^^
+  File "D:\Python\Lib\site-packages\urllib3\connection.py", line 213, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPConnection object at 0x00000260D5F8B0E0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Python\Lib\site-packages\requests\adapters.py", line 667, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "D:\Python\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "D:\Python\Lib\site-packages\urllib3\util\retry.py", line 519, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=5000): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x00000260D5F8B0E0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "H:\writer-ai\backend\test_api.py", line 17, in test_generate_endpoint
+    response = requests.post(url, json=data, headers=headers, timeout=10)
+  File "D:\Python\Lib\site-packages\requests\api.py", line 115, in post
+    return request("post", url, data=data, json=json, **kwargs)
+  File "D:\Python\Lib\site-packages\requests\api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\site-packages\requests\sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "D:\Python\Lib\site-packages\requests\sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+  File "D:\Python\Lib\site-packages\requests\adapters.py", line 700, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=5000): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x00000260D5F8B0E0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+PS H:\writer-ai\backend> python app.py
+DEBUG:__main__:Current working directory: H:\writer-ai\backend
+DEBUG:__main__:Environment variables: app.py, development
+DEBUG:__main__:Hostname: LAPTOP-J7523C33, Local IP: 10.110.36.107
+INFO:__main__:Starting server on port 5000
+ * Serving Flask app 'app'
+ * Debug mode: on
+INFO:werkzeug:WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.110.36.107:5000
+INFO:werkzeug:Press CTRL+C to quit
+INFO:__main__:Received request to /api/generate
+DEBUG:__main__:Received JSON data
+DEBUG:__main__:Request data: {'prompt': 'A short story about a dragon', 'genre': 'fantasy', 'format': 'short_story'}
+DEBUG:__main__:Processing request - Prompt: A short story about a dragon, Genre: fantasy, Format: short_story
+DEBUG:__main__:Preparing to call OpenRouter API
+DEBUG:__main__:Trying model: anthropic/claude-2
+DEBUG:__main__:Sending request to OpenRouter: {
+  "model": "anthropic/claude-2",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a creative writing assistant. Generate a fantasy story in short_story format based on the user's prompt. Make it engaging and well-structured."
+    },
+    {
+      "role": "user",
+      "content": "A short story about a dragon"
+    }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 2000
+}
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): openrouter.ai:443
+DEBUG:urllib3.connectionpool:https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 402 None
+DEBUG:__main__:OpenRouter response status: 402
+DEBUG:__main__:OpenRouter response headers: {'Date': 'Fri, 18 Jul 2025 03:08:04 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Vary': 'Accept-Encoding', 'Permissions-Policy': 'payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com" "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")', 'Referrer-Policy': 'no-referrer, strict-origin-when-cross-origin', 'X-Content-Type-Options': 'nosniff', 'Server': 'cloudflare', 'CF-RAY': '960ec5b6fd937f4b-MAA'}
+ERROR:__main__:Error with model anthropic/claude-2: 402 Client Error: Payment Required for url: https://openrouter.ai/api/v1/chat/completions
+DEBUG:__main__:Trying model: openai/gpt-3.5-turbo
+DEBUG:__main__:Sending request to OpenRouter: {
+  "model": "openai/gpt-3.5-turbo",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a creative writing assistant. Generate a fantasy story in short_story format based on the user's prompt. Make it engaging and well-structured."
+    },
+    {
+      "role": "user",
+      "content": "A short story about a dragon"
+    }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 2000
+}
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): openrouter.ai:443
+DEBUG:urllib3.connectionpool:https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+DEBUG:__main__:OpenRouter response status: 200
+DEBUG:__main__:OpenRouter response headers: {'Date': 'Fri, 18 Jul 2025 03:08:05 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Vary': 'Accept-Encoding', 'Permissions-Policy': 'payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com" "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")', 'Referrer-Policy': 'no-referrer, strict-origin-when-cross-origin', 'X-Content-Type-Options': 'nosniff', 'Server': 'cloudflare', 'CF-RAY': '960ec5bf9b967f10-MAA', 'Content-Encoding': 'gzip'}
+DEBUG:__main__:OpenRouter response: {
+  "id": "gen-1752808085-LfeQ7vmJsk1pVxl3kRja",
+  "provider": "OpenAI",
+  "model": "openai/gpt-3.5-turbo",
+  "object": "chat.completion",
+  "created": 1752808085,
+  "choices": [
+    {
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "In the heart of the enchanted forest, a magnificent dragon named Drakonath ruled with wisdom and grace. His scales shimmered like molten gold in the sunlight, casting a warm glow over the surrounding trees and streams. Drakonath was not like other dragons; he was known for his kind heart and gentle spirit, earning the respect and admiration of all the creatures in the forest.\n\nOne day, a group of villagers from a nearby town came to the forest, seeking Drakonath's help. A wicked sorcerer had cast a dark spell upon their land, causing crops to wither and livestock to fall ill. The villagers pleaded with Drakonath to lend them his strength and magic to defeat the sorcerer and break the curse.\n\nMoved by their plight, Drakonath agreed to help. With a mighty roar, he spread his wings and soared into the sky, leaving a trail of glittering embers in his wake. The villagers followed him through the forest, their hearts filled with hope and determination.\n\nAs they approached the sorcerer's lair, a fierce storm brewed overhead, crackling with dark magic. The sorcerer emerged from the shadows, his eyes gleaming with malice. But Drakonath stood tall, his eyes blazing with determination.\n\nWith a burst of flames and a deafening roar, Drakonath unleashed his full power upon the sorcerer, breaking the dark spell and restoring peace to the land. The villagers cheered and thanked Drakonath for his bravery and selflessness.\n\nFrom that day on, Drakonath was hailed as a hero throughout the enchanted forest. His legend lived on for generations, a symbol of hope and courage for all who heard his tale. And though he returned to his peaceful slumber in the depths of the forest, his spirit remained a guiding light for all who sought his wisdom and strength.",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "system_fingerprint": null,
+  "usage": {
+    "prompt_tokens": 47,
+    "completion_tokens": 381,
+    "total_tokens": 428,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  }
+}
+H:\writer-ai\backend\app.py:154: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  'generated_at': datetime.utcnow().isoformat()
+INFO:werkzeug:127.0.0.1 - - [18/Jul/2025 08:38:08] "POST /api/generate HTTP/1.1" 200 -
+PS H:\writer-ai\backend>
+
+
+
+
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+Install the latest PowerShell for new features and improvements! https://aka.ms/PSWindows
+
+PS H:\writer-ai\backend> python test_api.py
+Sending request to: http://127.0.0.1:5000/api/generate
+Request data: {
+  "prompt": "A short story about a dragon",
+  "genre": "fantasy",
+  "format": "short_story"
+}
+
+Response Status Code: 200
+Response Headers: {'Server': 'Werkzeug/3.1.3 Python/3.13.3', 'Date': 'Fri, 18 Jul 2025 03:08:08 GMT', 'Content-Type': 'application/json', 'Content-Length': '1856', 'Access-Control-Allow-Origin': '*', 'Connection': 'close'}
+Response Content: {
+  "generated_at": "2025-07-18T03:08:08.000328",
+  "story": "In the heart of the enchanted forest, a magnificent dragon named Drakonath ruled with wisdom and grace. His scales shimmered like molten gold in the sunlight, casting a warm glow over the surrounding trees and streams. Drakonath was not like other dragons; he was known for his kind heart and gentle spirit, earning the respect and admiration of all the creatures in the forest.\n\nOne day, a group of villagers from a nearby town came to the forest, seeking Drakonath's help. A wicked sorcerer had cast a dark spell upon their land, causing crops to wither and livestock to fall ill. The villagers pleaded with Drakonath to lend them his strength and magic to defeat the sorcerer and break the curse.\n\nMoved by their plight, Drakonath agreed to help. With a mighty roar, he spread his wings and soared into the sky, leaving a trail of glittering embers in his wake. The villagers followed him through the forest, their hearts filled with hope and determination.\n\nAs they approached the sorcerer's lair, a fierce storm brewed overhead, crackling with dark magic. The sorcerer emerged from the shadows, his eyes gleaming with malice. But Drakonath stood tall, his eyes blazing with determination.\n\nWith a burst of flames and a deafening roar, Drakonath unleashed his full power upon the sorcerer, breaking the dark spell and restoring peace to the land. The villagers cheered and thanked Drakonath for his bravery and selflessness.\n\nFrom that day on, Drakonath was hailed as a hero throughout the enchanted forest. His legend lived on for generations, a symbol of hope and courage for all who heard his tale. And though he returned to his peaceful slumber in the depths of the forest, his spirit remained a guiding light for all who sought his wisdom and strength.",
+  "success": true
+}
+
+
+Success! Response JSON:
+{
+  "generated_at": "2025-07-18T03:08:08.000328",
+  "story": "In the heart of the enchanted forest, a magnificent dragon named Drakonath ruled with wisdom and grace. His scales shimmered like molten gold in the sunlight, casting a warm glow over the surrounding trees and streams. Drakonath was not like other dragons; he was known for his kind heart and gentle spirit, earning the respect and admiration of all the creatures in the forest.\n\nOne day, a group of villagers from a nearby town came to the forest, seeking Drakonath's help. A wicked sorcerer had cast a dark spell upon their land, causing crops to wither and livestock to fall ill. The villagers pleaded with Drakonath to lend them his strength and magic to defeat the sorcerer and break the curse.\n\nMoved by their plight, Drakonath agreed to help. With a mighty roar, he spread his wings and soared into the sky, leaving a trail of glittering embers in his wake. The villagers followed him through the forest, their hearts filled with hope and determination.\n\nAs they approached the sorcerer's lair, a fierce storm brewed overhead, crackling with dark magic. The sorcerer emerged from the shadows, his eyes gleaming with malice. But Drakonath stood tall, his eyes blazing with determination.\n\nWith a burst of flames and a deafening roar, Drakonath unleashed his full power upon the sorcerer, breaking the dark spell and restoring peace to the land. The villagers cheered and thanked Drakonath for his bravery and selflessness.\n\nFrom that day on, Drakonath was hailed as a hero throughout the enchanted forest. His legend lived on for generations, a symbol of hope and courage for all who heard his tale. And though he returned to his peaceful slumber in the depths of the forest, his spirit remained a guiding light for all who sought his wisdom and strength.",
+  "success": true
+}
+PS H:\writer-ai\backend>
+
+
+

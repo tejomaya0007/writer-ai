@@ -1,0 +1,15 @@
+flask==2.3.3
+flask-cors==4.0.0
+python-dotenv==1.0.0
+requests==2.31.0
+Pillow==10.4.0  # Updated to a version with Python 3.13 wheels
+python-docx==0.8.11
+reportlab==4.0.4
+gTTS==2.3.2
+python-multipart==0.0.6
+ollama>=0.1.5
+sqlalchemy>=2.0.0,<3.0.0
+flask-sqlalchemy==3.1.1
+flask-migrate==4.0.5
+alembic==1.13.1  # Required by flask-migrate
+python-dateutil==2.8.2
